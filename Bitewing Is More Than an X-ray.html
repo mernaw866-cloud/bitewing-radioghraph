@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitewing Is More Than an X-ray</title>
+<meta name="claude:search" content="An interactive editorial essay teaching bitewing radiography to dental students. Readers explore a labelled bitewing illustration, X-ray attenuation, horizontal versus vertical technique, clinical indications, a beam-angulation lab, a positioning error wall and an image-quality scorecard. Ivory paper look with navy type and teal and burgundy accents, like a vintage medical journal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{--bg:#f3ecdc;--ink:#1b2a44;--mute:#56607a;--teal:#2c6f6d;--bur:#7a2638;--rule:#c9bc9f;--panel:#ebe2cc;--film:#14181f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c26;--ink:#e9e2d0;--mute:#a7adbb;--teal:#6fb5b2;--bur:#d47a8c;--rule:#3a4254;--panel:#20283a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171c26;--ink:#e9e2d0;--mute:#a7adbb;--teal:#6fb5b2;--bur:#d47a8c;--rule:#3a4254;--panel:#20283a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:0 1.25rem 4rem}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4rem);margin:3rem 0 .5rem}
+h2{font-size:1.9rem;margin:0 0 .6rem}
+section{border-top:1px solid var(--rule);padding:2.5rem 0}
+.n{font-family:Newsreader,serif;color:var(--bur);font-size:1.1rem}
+.note{font-size:.85rem;color:var(--mute)}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:1rem;margin:1rem 0;overflow-x:auto}
+button{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--ink);padding:.35rem .8rem;margin:.2rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.out{border-left:3px solid var(--teal);padding:.4rem .9rem;margin-top:.8rem}
+svg{max-width:100%;height:auto;display:block}
+label{display:block;font-size:.9rem;margin-top:.6rem}input[type=range]{width:100%}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.5rem}
+.wall button{margin:0;text-align:left;min-height:3.5rem}
+dl dt{font-weight:600;margin-top:.5rem}dl dd{margin:0}
+.statement{font-family:Newsreader,serif;font-size:1.6rem;line-height:1.3}
+</style></head><body><main>
+<header><h1>Bitewing is more than an X‑ray</h1><p style="font-family:Newsreader,serif;font-size:1.3rem">One technique, multiple diagnostic questions.</p><p class="note">All diagrams on this page are original explanatory illustrations, not clinical radiographs.</p></header>
+
+<section id="s1"><p class="n">01 The clinical question</p><h2>What if the caries you cannot see is already there?</h2>
+<p>A hypothetical adult attends a check-up. The posterior teeth look sound, but tight contacts hide the proximal surfaces from direct view. The question is not “should we take an X‑ray?” but: is a bitewing justified for this patient, and what can it actually tell us?</p></section>
+
+<section id="s2"><p class="n">02 One image, two arches</p><h2>Upper and lower crowns on one receptor</h2>
+<p>The patient bites on a tab or holder so that the crowns of maxillary and mandibular posterior teeth, their contacts and the alveolar crest appear on a single image. Select a structure.</p>
+<div class="fig"><svg id="anat" viewBox="0 0 360 220" role="img" aria-label="Illustration of a bitewing with selectable structures"></svg>
+<div id="anatOut" class="out" aria-live="polite">Tap or focus a structure.</div></div></section>
+
+<section id="s3"><p class="n">03 How the image is formed</p><h2>What stops the beam turns white</h2>
+<p>Structures that absorb more X‑rays let fewer photons reach the receptor, so they appear radiopaque (light). Attenuation rises with density, effective atomic number and thickness.</p>
+<div class="fig"><div id="matBtns"></div><svg id="atten" viewBox="0 0 360 120" aria-label="Beam passing through selected material"></svg><div id="attOut" class="out" aria-live="polite"></div>
+<p class="note">Relative order only; no measured values are shown.</p></div></section>
+
+<section id="s4"><p class="n">04 Two techniques</p><h2>Horizontal or vertical?</h2>
+<div><button data-t="h" aria-pressed="true">Horizontal</button><button data-t="v" aria-pressed="false">Vertical</button></div>
+<div class="fig"><svg id="tech" viewBox="0 0 360 170"></svg><div id="techOut" class="out" aria-live="polite"></div></div></section>
+
+<section id="s5"><p class="n">05 When should we take one?</p><h2>Justify first, expose second</h2>
+<div id="ind"></div><div id="indOut" class="out" aria-live="polite">Choose a scenario.</div>
+<p class="note">Intervals follow the ADA/FDA patient-selection guidance [1]; they are maxima for clinical judgement, not a routine schedule.</p></section>
+
+<section id="s6"><p class="n">06 The positioning lab</p><h2>Steer the beam</h2>
+<p>For bitewings the beam is aimed through the contacts, perpendicular to the receptor horizontally, with slight positive vertical angulation (about +5° to +10°) [2].</p>
+<div class="fig"><svg id="lab" viewBox="0 0 360 200" aria-label="Schematic of contacts as seen by the beam"></svg>
+<label>Horizontal angulation error: <span id="hv">0</span>°<input id="h" type="range" min="-20" max="20" value="0"></label>
+<label>Vertical angulation: <span id="vv">8</span>°<input id="v" type="range" min="-10" max="30" value="8"></label>
+<div id="labOut" class="out" aria-live="polite"></div><p class="note">Schematic, qualitative geometry.</p></div></section>
+
+<section id="s7"><p class="n">07 The procedure</p><h2>Ten steps, each with a purpose</h2>
+<ol><li>Assess the patient and justify the exposure.</li><li>Prepare and disinfect equipment.</li><li>Select receptor size and holder.</li><li>Seat the patient, occlusal plane parallel to the floor.</li><li>Place the receptor lingual to the posterior teeth, centred on the contacts.</li><li>Align the PID: horizontal through contacts, slight positive vertical.</li><li>Select exposure for receptor and patient size.</li><li>Expose, instructing the patient to stay still.</li><li>Process or display the image.</li><li>Evaluate quality before interpreting.</li></ol></section>
+
+<section id="s8"><p class="n">08 The error wall</p><h2>What went wrong, and how to fix it</h2>
+<div class="wall" id="wall"></div><div id="wallOut" class="out" aria-live="polite">Select an error.</div></section>
+
+<section id="s10"><p class="n">10 Image-quality scorecard</p><h2>Is this image diagnostic?</h2>
+<div id="score"></div><div id="scoreOut" class="out" aria-live="polite"></div></section>
+
+<section><p class="statement">A good bitewing is not simply an image. It is a diagnostic tool whose value depends on justification, technique, image quality, and interpretation.</p></section>
+
+<section id="refs"><h2>Sources</h2><ol class="note">
+<li>American Dental Association Council on Scientific Affairs; U.S. Food and Drug Administration. <i>Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure.</i> 2012. <a href="https://www.fda.gov/media/84818/download">fda.gov</a></li>
+<li>Mallya SM, Lam EWN, eds. <i>White and Pharoah’s Oral Radiology: Principles and Interpretation.</i> 8th ed. Elsevier; 2019.</li>
+<li>Iannucci JM, Howerton LJ. <i>Dental Radiography: Principles and Techniques.</i> Elsevier (current edition).</li></ol>
+<p class="note">Sections 09, 11–14 (interpretation lab, reasoning demo, diagnostic lenses, evidence, final challenge) require authentic, licensed radiographs and are planned for a later version.</p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function seg(sel,items,on){const c=d3.select(sel);items.forEach((it,i)=>c.append("button").text(it.l).attr("aria-pressed",i?"false":"true").on("click",function(){c.selectAll("button").attr("aria-pressed","false");d3.select(this).attr("aria-pressed","true");on(it)}));on(items[0])}
+
+/* 02 anatomy */
+const A={enamel:"Enamel: the most radiopaque natural tissue, the outer cap of each crown.",dentin:"Dentin: less radiopaque than enamel; lesions reaching it change management thinking.",pulp:"Pulp chamber: radiolucent space within the crown.",contact:"Interproximal contact: should appear open, without overlap, when the beam passes through it.",crest:"Alveolar crest: the interdental bone margin, normally just apical to the cementoenamel junction.",resto:"Restoration: metal appears markedly radiopaque; check margins and contours."};
+const g=d3.select("#anat");g.append("rect").attr("width",360).attr("height",220).attr("fill","#14181f");
+[0,1,2].forEach(i=>{[[20,"down"],[122,"up"]].forEach(([y,d])=>{const x=30+i*105,t=g.append("g");
+t.append("rect").attr("x",x).attr("y",y).attr("width",95).attr("height",78).attr("rx",18).attr("fill","#d9d6cf").attr("data-k","enamel");
+t.append("rect").attr("x",x+10).attr("y",y+10).attr("width",75).attr("height",58).attr("rx",12).attr("fill","#9a958b").attr("data-k","dentin");
+t.append("rect").attr("x",x+32).attr("y",d=="down"?y+30:y+18).attr("width",31).attr("height",30).attr("rx",8).attr("fill","#4a4741").attr("data-k","pulp");});});
+g.append("rect").attr("x",240).attr("y",22).attr("width",40).attr("height",22).attr("fill","#fff").attr("data-k","resto");
+[127,232].forEach(x=>g.append("rect").attr("x",x-4).attr("y",20).attr("width",8).attr("height",180).attr("fill","transparent").attr("data-k","contact"));
+g.append("path").attr("d","M30 205 Q127 196 232 204 T330 205").attr("stroke","#7d7a72").attr("stroke-width",4).attr("fill","none").attr("data-k","crest");
+g.selectAll("[data-k]").attr("tabindex",0).style("cursor","pointer").on("mouseenter focus click",function(){const k=this.dataset.k;$("#anatOut").textContent=A[k];g.selectAll("[data-k]").attr("stroke",null);g.selectAll(`[data-k=${k}]`).attr("stroke","#6fb5b2").attr("stroke-width",3)});
+
+/* 03 attenuation */
+const M=[{l:"Soft tissue",s:.15,t:"Little attenuation: appears radiolucent (dark)."},{l:"Dentin",s:.55,t:"Moderate attenuation: intermediate grey."},{l:"Enamel",s:.8,t:"High mineral content: strongly radiopaque."},{l:"Metal restoration",s:1,t:"High atomic number: almost no photons reach the receptor, so it appears white."}];
+const at=d3.select("#atten");
+seg("#matBtns",M,m=>{at.selectAll("*").remove();
+at.append("circle").attr("cx",20).attr("cy",60).attr("r",10).attr("fill","var(--bur)");
+at.append("rect").attr("x",150).attr("y",20).attr("width",60).attr("height",80).attr("fill","var(--ink)").attr("opacity",.2+m.s*.7);
+d3.range(5).forEach(i=>{const y=30+i*15;at.append("line").attr("x1",30).attr("y1",y).attr("x2",150).attr("y2",y).attr("stroke","var(--teal)");
+if(i>=Math.round(m.s*5))at.append("line").attr("x1",210).attr("y1",y).attr("x2",300).attr("y2",y).attr("stroke","var(--teal)")});
+const v=Math.round(20+m.s*225);at.append("rect").attr("x",305).attr("y",20).attr("width",40).attr("height",80).attr("fill",`rgb(${v},${v},${v})`).attr("stroke","var(--ink)");
+$("#attOut").textContent=m.t+" Receptor shade shown at right.";});
+
+/* 04 technique */
+seg("#s4 div",[{l:"Horizontal",t:"h"},{l:"Vertical",t:"v"}],o=>{});
+document.querySelectorAll("#s4 [data-t]").forEach(b=>b.remove());
+const T={h:{w:170,h:110,t:"Long axis horizontal. Covers posterior crowns and the crest; the routine view for proximal caries and restoration margins."},v:{w:110,h:150,t:"Long axis vertical. Taller coverage shows more interdental bone; used where periodontal bone levels need assessment [1,2]."}};
+d3.selectAll("#s4 button").on("click.t",function(){const o=T[this.textContent[0]=="H"?"h":"v"],s=d3.select("#tech");s.selectAll("*").remove();
+s.append("rect").attr("x",180-o.w/2).attr("y",85-o.h/2).attr("width",o.w).attr("height",o.h).attr("fill","none").attr("stroke","var(--bur)").attr("stroke-width",2);
+s.append("line").attr("x1",20).attr("x2",340).attr("y1",85).attr("y2",85).attr("stroke","var(--mute)").attr("stroke-dasharray",4);
+s.append("text").attr("x",22).attr("y",80).attr("font-size",11).attr("fill","var(--mute)").text("occlusal plane");$("#techOut").textContent=o.t}).filter((d,i)=>!i).dispatch("click");
+
+/* 05 indications */
+seg("#ind",[{l:"Suspected proximal caries",t:"Contacts block clinical view; a bitewing is indicated as a diagnostic adjunct."},{l:"Recurrent caries",t:"Indicated to examine margins of existing restorations alongside clinical findings."},{l:"Restoration margins",t:"Indicated where overhangs or open margins are suspected and would change care."},{l:"Interdental bone",t:"Where periodontal disease is present, vertical bitewings may be chosen by clinical judgement [1]."},{l:"Low-risk recall adult",t:"No clinical caries and no increased risk: posterior bitewings at 24–36 month intervals at most [1]. Not every visit needs an image."}],o=>$("#indOut").textContent=o.t);
+
+/* 06 lab */
+function lab(){const h=+$("#h").value,v=+$("#v").value;$("#hv").textContent=h;$("#vv").textContent=v;const s=d3.select("#lab");s.selectAll("*").remove();
+const ov=Math.abs(h)*1.6,sy=1+(v-8)*.02;
+[[60,0],[180,1]].forEach(([x,i])=>s.append("rect").attr("x",x+(i?-ov:0)).attr("y",100-55*sy).attr("width",120).attr("height",110*sy).attr("rx",18).attr("fill","var(--ink)").attr("opacity",.45));
+if(ov>0)s.append("rect").attr("x",180-ov).attr("y",100-55*sy).attr("width",ov).attr("height",110*sy).attr("fill","var(--bur)");
+const msg=[];msg.push(Math.abs(h)<3?"Contact open: beam passes through the interproximal space.":"Overlapping contacts: the beam is not parallel to the contact. Overlap can hide or mimic proximal lesions.");
+if(v>15)msg.push("Excess vertical angulation distorts crown height and can obscure the alveolar crest.");else if(v<0)msg.push("Negative vertical angulation: crowns distort and the occlusal plane tilts.");
+$("#labOut").textContent=msg.join(" ");}
+d3.selectAll("#h,#v").on("input",lab);lab();
+
+/* 08 wall */
+const W=[["Overlapping contacts","Incorrect horizontal angulation.","Can hide or simulate proximal caries.","Direct the central ray through the contacts, perpendicular to the receptor."],["Cone cut","PID not centred on the receptor.","Unexposed clear area; anatomy missing.","Use a holder with an aiming ring; recentre the PID."],["Elongation or foreshortening","Vertical angulation too low or too high.","Distorts crowns; crest may be obscured.","Use slight positive vertical angulation."],["Incorrect receptor placement","Receptor too far forward or back.","Distal of canine or last molar missed.","Centre on the contacts; check coverage of all posterior contacts."],["Tilted occlusal plane","Head or receptor not level.","Uneven coverage of the arches.","Level the occlusal plane; seat the receptor fully."],["Motion blur","Patient movement during exposure.","Loss of sharpness at enamel and crest.","Stabilise, explain, use the shortest suitable exposure."]];
+d3.select("#wall").selectAll("button").data(W).join("button").text(d=>d[0]).on("click",function(e,d){d3.selectAll("#wall button").attr("aria-pressed","false");d3.select(this).attr("aria-pressed","true");
+$("#wallOut").innerHTML=`<dl><dt>Why it happens</dt><dd>${d[1]}</dd><dt>Effect on diagnosis</dt><dd>${d[2]}</dd><dt>Correction</dt><dd>${d[3]}</dd></dl>`});
+
+/* 10 scorecard */
+const S=["Anatomical coverage: distal of canine to last erupted molar, both arches","Contacts open without overlap","Receptor correctly placed, occlusal plane level","Exposure adequate to distinguish enamel, dentin and crest","Sharp, without motion blur"];
+const sc=d3.select("#score");S.forEach((t,i)=>sc.append("label").html(`<input type="checkbox" data-i="${i}"> ${t}`));
+function upd(){const miss=S.filter((t,i)=>!$(`[data-i="${i}"]`).checked);$("#scoreOut").textContent=miss.length?`Not yet met: ${miss.map(m=>m.split(":")[0]).join("; ")}. Decide whether the defect prevents answering the clinical question before considering a repeat.`:"All criteria met: interpret alongside clinical findings."}
+sc.selectAll("input").on("change",upd);upd();
+</script></body></html>
